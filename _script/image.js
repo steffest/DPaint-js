@@ -1,3 +1,4 @@
+import {imageResultUrl, downloadResult} from "./util/imageResult.js";
 import {normalizeEasing, easingData} from "./util/easingUtils.js";
 import FileDetector from "./fileformats/detect.js";
 import AmigaIcon from "./fileformats/amigaIcon.js";
@@ -7318,6 +7319,26 @@ let ImageFile = function(){
                             } catch (e) {
                                 console.error("Can't parse JSON");
                             }
+                        }
+                        const url = !data?.image && !data?.palette && imageResultUrl(data);
+                        if (url) {
+                            Modal.show(DIALOG.OPTION, {
+                                title: "Import image result",
+                                width: 340,
+                                text: "Download the completed image from " + url.host + "?",
+                                buttons: [
+                                    {label: "Download", onclick: async () => {
+                                        try {
+                                            const result = await downloadResult(url);
+                                            handleUpload([result], target, onOpened);
+                                        } catch {
+                                            Modal.alert("Download failed. Save the image locally and open it instead.");
+                                        }
+                                    }},
+                                    {label: "Cancel"}
+                                ]
+                            });
+                            return;
                         }
                         if (data) {
                             me.handleJSON(data,target);

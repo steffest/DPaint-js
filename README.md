@@ -106,3 +106,7 @@ https://github.com/user-attachments/assets/427bbecc-d38f-4120-ba0d-83c7f1249722
 
 
 
+
+### Import a completed image result
+
+Open a PixelDojo or PixelRouter image job JSON file. Confirm the displayed host to download the first image directly without cookies or a proxy. No API key is needed. If browser access is blocked, save the image locally and open it instead.
